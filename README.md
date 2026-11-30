@@ -1,27 +1,28 @@
 # DAMTS – React Dashboard
 
-A complete React-based vehicle monitoring and fleet management dashboard featuring a custom-developed frontend, API integration, interactive dashboard modules, and PHP-based OTP authentication.
+A React-based vehicle monitoring and fleet management dashboard featuring a custom-developed frontend, API integration, interactive dashboard modules, Python-based AI video detection testing on live and recorded streams, and PHP-based OTP authentication.
 
-**Live Website:** https://rresearchlab.com  
+**Live Website:** https://rresearchlab.com
+
 **GitHub Repository:** https://github.com/OnlyRahulsGithub/DAMTS-React-Dashboard
 
 ## Project Overview
 
 DAMTS is a vehicle monitoring and fleet management web application developed using React.js.
 
-The project includes complete frontend development, interactive dashboard interfaces, API integration for vehicle-related data, and integration with the existing PHP-based authentication system.
+The project includes frontend development, interactive dashboard interfaces, API integration for vehicle-related data, integration with the existing PHP-based authentication system, and testing of Python-based AI detection functionality on live and recorded videos.
 
 ## My Contributions
 
-- Developed the complete frontend using React.js.
+- Developed the frontend using React.js.
 - Designed and implemented the login interface and dashboard UI.
 - Integrated APIs for vehicle-related data and dashboard functionality.
 - Developed interactive Playback, Camera and Map modules.
 - Integrated OBD/GPS telemetry data into the dashboard.
 - Connected React authentication flow with the existing PHP OTP backend.
-- Built and deployed the production application on Hostinger.
 - Tested Python-based AI detection functionality on live and recorded video streams.
 - Verified object detection results through bounding boxes and labels displayed on video.
+- Built and deployed the production application on Hostinger.
 
 ## Technologies Used
 
@@ -30,8 +31,8 @@ The project includes complete frontend development, interactive dashboard interf
 - CSS3
 - Vite
 - PHP
+- Python (AI Detection Testing)
 - REST API Integration
-- Python-based AI Detection Module (Testing)
 - HTML5
 
 ## Key Modules
