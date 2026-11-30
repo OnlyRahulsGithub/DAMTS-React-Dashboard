@@ -1,15 +1,25 @@
 # DAMTS – React Dashboard
 
-A web-based vehicle monitoring and fleet dashboard built with React, integrated with an existing PHP authentication backend.
+A complete React-based vehicle monitoring and fleet management dashboard featuring a custom-developed frontend, API integration, interactive dashboard modules, and PHP-based OTP authentication.
 
 **Live Website:** https://rresearchlab.com  
 **GitHub Repository:** https://github.com/OnlyRahulsGithub/DAMTS-React-Dashboard
 
 ## Project Overview
 
-DAMTS is a vehicle monitoring dashboard designed to present vehicle-related information through a centralized web interface.
+DAMTS is a vehicle monitoring and fleet management web application developed using React.js.
 
-The project involves converting the existing dashboard interface into a React-based application while retaining the existing PHP authentication and backend integration.
+The project includes complete frontend development, interactive dashboard interfaces, API integration for vehicle-related data, and integration with the existing PHP-based authentication system.
+
+## My Contributions
+
+- Developed the complete frontend using React.js.
+- Designed and implemented the login interface and dashboard UI.
+- Integrated APIs for vehicle-related data and dashboard functionality.
+- Developed interactive Playback, Camera and Map modules.
+- Integrated OBD/GPS telemetry data into the dashboard.
+- Connected React authentication flow with the existing PHP OTP backend.
+- Built and deployed the production application on Hostinger.
 
 ## Technologies Used
 
@@ -17,18 +27,19 @@ The project involves converting the existing dashboard interface into a React-ba
 - JavaScript
 - CSS3
 - Vite
-- PHP (existing authentication backend)
+- PHP
+- REST API Integration
 - HTML5
 
 ## Key Modules
 
-- React-based login interface
-- OTP authentication integration
+- React login interface
+- OTP authentication
 - Vehicle monitoring dashboard
 - Live video monitoring
 - Video playback
-- Map interface
-- OBD/GPS telemetry integration
+- Interactive map
+- OBD/GPS telemetry
 
 ## Project Structure
 
@@ -70,7 +81,7 @@ npm run build
 
 The React production build is deployed on Hostinger.
 
-The existing PHP authentication backend is retained for OTP verification and session handling.
+The application uses the existing PHP backend for OTP authentication and session management.
 
 ## Technical Verification Checklist
 
@@ -85,4 +96,3 @@ The existing PHP authentication backend is retained for OTP verification and ses
 **Rahul Khatri**
 
 Frontend Development | React.js | Java Full Stack Development
-
