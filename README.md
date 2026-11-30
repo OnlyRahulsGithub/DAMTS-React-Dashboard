@@ -1,68 +1,88 @@
-# DAMTS Integrated Dashboard
+# DAMTS – React Dashboard
 
-This project combines the supplied React dashboard files with the original PHP DAMTS application files for reference/legacy deployment.
+A web-based vehicle monitoring and fleet dashboard built with React, integrated with an existing PHP authentication backend.
 
-## Included
+**Live Website:** https://rresearchlab.com  
+**GitHub Repository:** https://github.com/OnlyRahulsGithub/DAMTS-React-Dashboard
 
-- `src/` — current React dashboard, Leaflet map, HLS video player, GPS/OBD panels, gauges and responsive layout.
-- `legacy-php/index.php` — original PHP phone/OTP sign-in page.
-- `legacy-php/dashcam.php` — original PHP dashboard/API client retained unchanged.
-- `legacy-php/video/` and `legacy-php/assets/` — original supporting PHP video scripts and static assets.
-- `vite.config.js` — development proxy for the DAMTS API.
-- `.env.example` — environment configuration template.
+## Project Overview
 
-## Run the React dashboard
+DAMTS is a vehicle monitoring dashboard designed to present vehicle-related information through a centralized web interface.
 
-Requires Node.js 20.19+ (Node 24 is suitable).
+The project involves converting the existing dashboard interface into a React-based application while retaining the existing PHP authentication and backend integration.
+
+## Technologies Used
+
+- React.js
+- JavaScript
+- CSS3
+- Vite
+- PHP (existing authentication backend)
+- HTML5
+
+## Key Modules
+
+- React-based login interface
+- OTP authentication integration
+- Vehicle monitoring dashboard
+- Live video monitoring
+- Video playback
+- Map interface
+- OBD/GPS telemetry integration
+
+## Project Structure
+
+```text
+DAMTS_React_Conversion_Working_Copy/
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── index.html
+```
+
+## Run Locally
+
+Install dependencies:
 
 ```bash
 npm install
-cp .env.example .env
+```
+
+Start development server:
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`).
-
-For a production build:
+Create production build:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-The generated static site is written to `dist/`.
+## Deployment
 
-## API integration used by the React dashboard
+The React production build is deployed on Hostinger.
 
-The React app follows the API contract used by the supplied original `dashcam.php`:
+The existing PHP authentication backend is retained for OTP verification and session handling.
 
-- `GET /api/v1/config`
-- `GET /api/v1/devices`
-- `GET /api/v1/devices/{device_id}/coverage?date=YYYY-MM-DD`
-- `GET /api/v1/devices/{device_id}/telemetry?date=YYYY-MM-DD`
-- `GET /api/v1/devices/{device_id}/telemetry?from_ms={unix_ms}` for live polling
+## Technical Verification Checklist
 
-The config response may provide `timezone`, `api_base`, `live_base`, and `playback_base`.
+- [ ] Confirm API base URL and `config` response with the backend team.
+- [ ] Verify device list, telemetry row format, coverage ranges and HLS URLs with a real device.
+- [ ] Verify CORS/session settings and PHP logout URL on the final domain.
+- [ ] Replace the fixed OTP fallback with a real SMS provider and test OTP expiry/rate limiting.
+- [ ] Test live video, playback, map and OBD/GPS data on the deployed domain.
 
-Video URLs are formed from the configured stream hosts:
+## Developer
 
-- Live: `{live_base}/hls/{device_id}/live.m3u8`
-- Playback: `{playback_base}/hls/{device_id}/{date}/playlist.m3u8`
+**Rahul Khatri**
 
-In development, `/damts-api` is proxied to `VITE_DAMTS_API_BASE`. In production, the React app calls `VITE_DAMTS_API_BASE` directly. The API host must allow the production frontend origin through CORS, or the hosting server must provide a same-origin reverse proxy. If the API uses cookies, set `VITE_DAMTS_WITH_CREDENTIALS=true` and configure credentialed CORS on the API server.
+Frontend Development | React.js | Java Full Stack Development
 
-## Important backend/authentication boundary
-
-The uploaded `public_html` ZIP contains the PHP sign-in page and PHP dashboard client, but it does **not** contain the implementation/source code for the remote `/api/v1/` service or the live/playback streaming servers. Those services remain external and must be reachable at the configured hosts. This project does not fabricate or replace that backend.
-
-The supplied PHP sign-in currently uses a fixed fallback OTP (`123456`) when no SMS provider is connected. Do not expose that fallback in production. Connect and test an SMS provider, configure allowed phone numbers, and review the PHP session/authentication flow before public deployment.
-
-The original PHP login/dashboard files are preserved under `legacy-php/`; they are not silently presented as a React authentication migration. The React dashboard's Logout link is configurable with `VITE_DAMTS_LOGOUT_URL` and must point to the real PHP logout route on your hosting domain.
-
-## Before production deployment
-
-1. Confirm the API base and `config` response with the backend team.
-2. Verify device list, telemetry row format, coverage ranges and HLS URLs with a real device.
-3. Verify CORS/session settings and the PHP logout URL on the final domain.
-4. Replace the fixed OTP fallback with a real SMS provider and test OTP expiry/rate limiting.
-5. Run `npm install`, `npm run build`, and test live video, playback, map and OBD/GPS data on the deployed domain.
