@@ -20,6 +20,8 @@ The project includes complete frontend development, interactive dashboard interf
 - Integrated OBD/GPS telemetry data into the dashboard.
 - Connected React authentication flow with the existing PHP OTP backend.
 - Built and deployed the production application on Hostinger.
+- Tested Python-based AI detection functionality on live and recorded video streams.
+- Verified object detection results through bounding boxes and labels displayed on video.
 
 ## Technologies Used
 
@@ -29,6 +31,7 @@ The project includes complete frontend development, interactive dashboard interf
 - Vite
 - PHP
 - REST API Integration
+- Python-based AI Detection Module (Testing)
 - HTML5
 
 ## Key Modules
@@ -40,6 +43,9 @@ The project includes complete frontend development, interactive dashboard interf
 - Video playback
 - Interactive map
 - OBD/GPS telemetry
+- AI-based Live Video Detection
+- AI-based Recorded Video Detection
+- Object Detection with Bounding Boxes and Labels
 
 ## Project Structure
 
