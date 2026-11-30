@@ -1,0 +1,17 @@
+# DAMTS: serve the React app at the site root while keeping PHP login endpoints available.
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Root URL should load the React application, not the legacy PHP login page.
+  RewriteRule ^$ index.html [L]
+
+  # Keep real files and folders working (especially /index.php and /dashcam.php).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # React client-side route fallback.
+  RewriteRule ^ index.html [L]
+</IfModule>
