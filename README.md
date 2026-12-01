@@ -102,4 +102,4 @@ The application uses the existing PHP backend for OTP authentication and session
 
 **Rahul Khatri**
 
-Frontend Development | React.js | Java Full Stack Development
+Software Developer | Frontend Developer | React.js | Java Full Stack Development
